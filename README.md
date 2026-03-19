@@ -2,6 +2,17 @@
 
 A modern marketing landing page for CareerCaddie, a platform that brings structure, clarity, and momentum to the job search.
 
+## Features
+
+- ✅ Fully responsive landing page with smooth scroll navigation
+- ✅ Three interactive modal forms for user engagement:
+  - **Calendar Modal** - Calendly integration for demo scheduling
+  - **Pilot Application Form** - For organizations to apply for pilot program
+  - **Early Access Form** - For job seekers to request early access
+- ✅ All CTA buttons wired and fully functional
+- ✅ Professional design inspired by Notion, Linear, and Stripe
+- ✅ Green accent color theme with mobile-optimized layout
+
 ## Built with
 
 - **Next.js 15** - React framework for production
@@ -52,11 +63,31 @@ npm start
 ```
 src/
 ├── app/
-│   ├── layout.tsx       # Root layout
-│   ├── page.tsx         # Landing page
-│   ├── globals.css      # Global styles
-├── components/          # Reusable components
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Main landing page with modals
+│   └── globals.css             # Global styles
+├── components/
+│   ├── CalendarModal.tsx       # Demo scheduling (Calendly)
+│   ├── PilotApplicationModal.tsx # Pilot program sign-up
+│   └── EarlyAccessModal.tsx    # Early access form
 ```
+
+## Modal Forms
+
+### Calendar Modal (Demo Scheduling)
+- Embedded Calendly widget for booking demos
+- Fallback email contact option
+- Triggered by: "Request Demo" buttons throughout site
+
+### Pilot Application Modal
+- Form fields: Organization name, contact info, organization type, candidate volume
+- For: Universities, workforce development programs, corporate HR
+- Triggered by: "Apply for Pilot Program" buttons
+
+### Early Access Modal
+- Form fields: Name, email, job title, industry, job search challenges
+- For: Individual job seekers
+- Triggered by: "Get Early Access" buttons
 
 ## Design
 

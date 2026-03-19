@@ -1,6 +1,15 @@
 'use client';
 
+import { useState } from 'react';
+import CalendarModal from '@/components/CalendarModal';
+import PilotApplicationModal from '@/components/PilotApplicationModal';
+import EarlyAccessModal from '@/components/EarlyAccessModal';
+
 export default function Home() {
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showPilotModal, setShowPilotModal] = useState(false);
+  const [showEarlyAccessModal, setShowEarlyAccessModal] = useState(false);
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     element?.scrollIntoView({ behavior: 'smooth' });
@@ -36,7 +45,10 @@ export default function Home() {
             >
               Pilot Program
             </button>
-            <button className="px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary-dark transition">
+            <button
+              onClick={() => setShowCalendarModal(true)}
+              className="px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary-dark transition"
+            >
               Request Demo
             </button>
           </nav>
@@ -55,10 +67,16 @@ export default function Home() {
             and giving organizations visibility into real outcomes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <button className="px-8 py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowCalendarModal(true)}
+              className="px-8 py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg"
+            >
               Request a Demo
             </button>
-            <button className="px-8 py-4 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowPilotModal(true)}
+              className="px-8 py-4 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold rounded-lg transition-all text-lg"
+            >
               Join the Pilot Program
             </button>
           </div>
@@ -268,7 +286,10 @@ export default function Home() {
               </div>
             </div>
 
-            <button className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowCalendarModal(true)}
+              className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg"
+            >
               Book a Demo
             </button>
           </div>
@@ -302,7 +323,10 @@ export default function Home() {
               </li>
             </ul>
 
-            <button className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowEarlyAccessModal(true)}
+              className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg"
+            >
               Get Early Access
             </button>
           </div>
@@ -335,7 +359,10 @@ export default function Home() {
               </li>
             </ul>
 
-            <button className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowPilotModal(true)}
+              className="w-full py-4 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition-all text-lg"
+            >
               Apply for Pilot Program
             </button>
           </div>
@@ -349,10 +376,16 @@ export default function Home() {
             Bring structure to the job search&mdash;and results to your organization.
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-4 bg-white text-primary hover:bg-gray-100 font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowCalendarModal(true)}
+              className="px-8 py-4 bg-white text-primary hover:bg-gray-100 font-bold rounded-lg transition-all text-lg"
+            >
               Request a Demo
             </button>
-            <button className="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-primary font-bold rounded-lg transition-all text-lg">
+            <button 
+              onClick={() => setShowPilotModal(true)}
+              className="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-primary font-bold rounded-lg transition-all text-lg"
+            >
               Join the Pilot
             </button>
           </div>
@@ -433,6 +466,20 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Modals */}
+      <CalendarModal 
+        isOpen={showCalendarModal} 
+        onClose={() => setShowCalendarModal(false)} 
+      />
+      <PilotApplicationModal 
+        isOpen={showPilotModal} 
+        onClose={() => setShowPilotModal(false)} 
+      />
+      <EarlyAccessModal 
+        isOpen={showEarlyAccessModal} 
+        onClose={() => setShowEarlyAccessModal(false)} 
+      />
     </div>
   );
 }
